@@ -479,3 +479,10 @@ button:hover {
         height: 120px;
     }
 }
+
+/* Mobile adjustments for navigation overlap */
+@media (max-width: 768px) {
+    body {
+        padding-top: 120px; /* Increase top padding on mobile to account for taller stacked nav */
+    }
+}
