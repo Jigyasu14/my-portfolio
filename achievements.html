@@ -3,162 +3,951 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jigyasu's Achievements</title>
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>Achievements — Jigyasu Kashyap</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <script src="https://kit.fontawesome.com/YOUR_KIT_CODE.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg: #09090f;
+            --surface: #111118;
+            --surface2: #16161f;
+            --border: rgba(255,255,255,0.07);
+            --accent: #6ee7f7;
+            --accent2: #a78bfa;
+            --accent3: #34d399;
+            --accent4: #fb923c;
+            --text: #e8e8f0;
+            --muted: #7070a0;
+            --heading-font: 'Syne', sans-serif;
+            --body-font: 'DM Sans', sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--body-font);
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        /* ─── BLOBS ─── */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.13;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .blob-1 { width: 500px; height: 500px; background: var(--accent2); top: -150px; right: -100px; animation: drift 12s ease-in-out infinite alternate; }
+        .blob-2 { width: 400px; height: 400px; background: var(--accent);  bottom: -80px;  left: -80px;  animation: drift 15s ease-in-out infinite alternate-reverse; }
+        @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,30px) scale(1.08); } }
+
+        /* ─── HEADER ─── */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 200;
+            padding: 1.25rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(9,9,15,0.85);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+        .logo {
+            font-family: var(--heading-font);
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+        .logo span { color: var(--accent); }
+        nav ul { list-style: none; display: flex; gap: 2.25rem; align-items: center; }
+        nav ul li a {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.25s;
+            position: relative;
+        }
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        nav ul li a:hover, nav ul li a.active { color: var(--text); }
+        nav ul li a:hover::after, nav ul li a.active::after { width: 100%; }
+
+        /* ─── PAGE HERO ─── */
+        .page-hero {
+            position: relative;
+            z-index: 1;
+            padding: 9rem 2.5rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .page-hero .label {
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .page-hero h1 {
+            font-family: var(--heading-font);
+            font-weight: 800;
+            font-size: clamp(2.2rem, 4vw, 3.6rem);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        .page-hero p {
+            color: var(--muted);
+            max-width: 580px;
+            font-size: 0.97rem;
+            font-weight: 300;
+        }
+
+        /* ─── CATEGORY GRID ─── */
+        .categories-section {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2.5rem 6rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .cat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.25rem 2rem;
+            cursor: pointer;
+            transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cat-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 20px;
+        }
+
+        .cat-card[data-cat="courses"]::before      { background: radial-gradient(circle at top right, rgba(110,231,247,0.07), transparent 60%); }
+        .cat-card[data-cat="internships"]::before  { background: radial-gradient(circle at top right, rgba(167,139,250,0.07), transparent 60%); }
+        .cat-card[data-cat="extracurricular"]::before { background: radial-gradient(circle at top right, rgba(52,211,153,0.07), transparent 60%); }
+        .cat-card[data-cat="positions"]::before    { background: radial-gradient(circle at top right, rgba(251,146,60,0.07), transparent 60%); }
+
+        .cat-card:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+        .cat-card:hover::before { opacity: 1; }
+        .cat-card[data-cat="courses"]:hover      { border-color: rgba(110,231,247,0.35); }
+        .cat-card[data-cat="internships"]:hover  { border-color: rgba(167,139,250,0.35); }
+        .cat-card[data-cat="extracurricular"]:hover { border-color: rgba(52,211,153,0.35); }
+        .cat-card[data-cat="positions"]:hover    { border-color: rgba(251,146,60,0.35); }
+
+        .cat-icon-wrap {
+            width: 56px; height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .cat-card[data-cat="courses"]      .cat-icon-wrap { background: rgba(110,231,247,0.1); color: var(--accent); }
+        .cat-card[data-cat="internships"]  .cat-icon-wrap { background: rgba(167,139,250,0.1); color: var(--accent2); }
+        .cat-card[data-cat="extracurricular"] .cat-icon-wrap { background: rgba(52,211,153,0.1); color: var(--accent3); }
+        .cat-card[data-cat="positions"]    .cat-icon-wrap { background: rgba(251,146,60,0.1);  color: var(--accent4); }
+
+        .cat-info h3 {
+            font-family: var(--heading-font);
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 0.35rem;
+        }
+        .cat-info p {
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 300;
+            line-height: 1.55;
+        }
+
+        .cat-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .cert-count {
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+        }
+
+        .cat-card[data-cat="courses"]      .cert-count { color: var(--accent); }
+        .cat-card[data-cat="internships"]  .cert-count { color: var(--accent2); }
+        .cat-card[data-cat="extracurricular"] .cert-count { color: var(--accent3); }
+        .cat-card[data-cat="positions"]    .cert-count { color: var(--accent4); }
+
+        .arrow-btn {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .cat-card:hover .arrow-btn {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #09090f;
+            transform: translateX(3px);
+        }
+        .cat-card[data-cat="internships"]:hover .arrow-btn { background: var(--accent2); border-color: var(--accent2); }
+        .cat-card[data-cat="extracurricular"]:hover .arrow-btn { background: var(--accent3); border-color: var(--accent3); }
+        .cat-card[data-cat="positions"]:hover .arrow-btn { background: var(--accent4); border-color: var(--accent4); }
+
+        /* ─── PANEL OVERLAY ─── */
+        .panel-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(6px);
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .panel-overlay.active { opacity: 1; pointer-events: all; }
+
+        /* ─── SIDE PANEL ─── */
+        .side-panel {
+            position: fixed;
+            top: 0; right: 0;
+            width: min(680px, 100vw);
+            height: 100vh;
+            background: var(--surface);
+            border-left: 1px solid var(--border);
+            z-index: 400;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .side-panel.active { transform: translateX(0); }
+
+        .panel-header {
+            padding: 1.75rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .panel-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .panel-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .panel-title {
+            font-family: var(--heading-font);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .panel-subtitle {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 0.1rem;
+        }
+
+        .panel-close {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .panel-close:hover { background: var(--surface2); color: var(--text); border-color: rgba(255,255,255,0.15); }
+
+        .panel-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.75rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--surface2) transparent;
+        }
+
+        /* ─── CERT CARD (inside panel) ─── */
+        .cert-item {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: border-color 0.25s;
+        }
+        .cert-item:hover { border-color: rgba(255,255,255,0.15); }
+
+        .cert-item-inner {
+            display: grid;
+            grid-template-columns: 1fr 160px;
+            min-height: 160px;
+        }
+
+        .cert-text {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .cert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.65rem;
+            border-radius: 100px;
+            width: fit-content;
+            margin-bottom: 0.25rem;
+        }
+
+        .cert-text h4 {
+            font-family: var(--heading-font);
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.3;
+        }
+
+        .cert-date {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .cert-desc {
+            font-size: 0.83rem;
+            color: #8080aa;
+            font-weight: 300;
+            line-height: 1.6;
+            margin-top: 0.25rem;
+        }
+
+        .cert-image-wrap {
+            position: relative;
+            overflow: hidden;
+            background: #0d0d16;
+            cursor: pointer;
+        }
+
+        .cert-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+
+        .cert-image-wrap:hover img { transform: scale(1.06); }
+
+        .cert-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            color: white;
+            font-size: 1.4rem;
+        }
+
+        .cert-image-wrap:hover .cert-img-overlay { opacity: 1; }
+
+        .cert-no-image {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 0.72rem;
+            gap: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            cursor: default;
+        }
+        .cert-no-image i { font-size: 1.5rem; opacity: 0.3; }
+
+        .cert-actions {
+            padding: 0.85rem 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .view-cert-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 0.35rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: transparent;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .view-cert-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+        /* ─── LIGHTBOX ─── */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 600;
+            background: rgba(0,0,0,0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .lightbox.active { opacity: 1; pointer-events: all; }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 0 80px rgba(0,0,0,0.8);
+            transform: scale(0.95);
+            transition: transform 0.3s;
+        }
+        .lightbox.active img { transform: scale(1); }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1.5rem; right: 1.5rem;
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .lightbox-close:hover { background: rgba(255,255,255,0.15); }
+
+        /* ─── EMPTY STATE ─── */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--muted);
+        }
+        .empty-state i { font-size: 2.5rem; opacity: 0.3; margin-bottom: 1rem; display: block; }
+        .empty-state p { font-size: 0.9rem; font-weight: 300; }
+
+        /* ─── FOOTER ─── */
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border);
+            padding: 3.5rem 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-inner {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand .logo { font-size: 1.3rem; display: block; margin-bottom: 0.75rem; }
+        .footer-brand p { color: var(--muted); font-size: 0.88rem; font-weight: 300; max-width: 280px; line-height: 1.65; }
+        .footer-col h5 { font-family: var(--heading-font); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.6rem; }
+        .footer-col ul li a { color: #7070a0; text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+        .footer-col ul li a:hover { color: var(--accent); }
+        .footer-col .social-links { display: flex; gap: 0.75rem; }
+        .social-icon {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .social-icon:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        /* ─── ANIMATIONS ─── */
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 700px) {
+            .categories-grid { grid-template-columns: 1fr; }
+            .cert-item-inner { grid-template-columns: 1fr; }
+            .cert-image-wrap { height: 140px; }
+            .side-panel { width: 100vw; }
+            header { padding: 1rem 1.25rem; }
+            nav ul { gap: 1.25rem; }
+            .footer-inner { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+        }
+    </style>
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
 
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- ─── HEADER ─── -->
     <header>
+        <a href="index.html" class="logo">MY PORTFOLIO<span></span></a>
         <nav>
             <ul class="nav-links">
-                <li><a href="index.html">HOME</a></li>
-                <li><a href="achievements.html">ACHIEVEMENTS</a></li>
-                <li><a href="contact.html">CONTACT</a></li>
-                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="achievements.html" class="active">Achievements</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
-    
-    <div class="content-wrapper">
-        <main class="flex-grow-1">
-            <h1>Achievements & Certifications</h1>
-            <p>This section highlights my professional journey through certifications, internships, and workshops that have shaped my expertise in Artificial Intelligence, Machine Learning, and software development. Each achievement reflects my commitment to continuous learning and practical application of knowledge. From foundational courses to hands-on experiences at prestigious institutions, these milestones demonstrate my dedication to staying at the forefront of technological advancements.</p>
-            <h2>Professional Course Certifications</h2>
 
-            <div class="certificate-gallery">
-                <div class="row mb-4">
-                    <div class="col-md-6">
-                        <p><strong>Career Essentials in Software Development:By Microsoft and LinkedIn (July 2024)</strong> </p>
-                        <p>This certification provided a comprehensive overview of software development fundamentals, including coding best practices, collaboration tools, and career readiness in the tech industry.</p>
-                    </div>
-                    <div class="col-md-6 text-center">
-                        <a href="Certificate1.pdf" target="_blank">
-                            <img src="Certificate1.PNG" alt="Career Essentials in Software Development Certificate" class="img-fluid">
-                        </a>
-                    </div>
-                </div>
-
-                <div class="row mb-4">
-                    <div class="col-md-6">
-                        <p><strong>Database Management Systems (RDBMS) & Microsoft Fabric SQL:By Udemy and Infosys Springboard (March 2025)</strong> </p>
-                        <p>Covered advanced database concepts, SQL querying, and data management using Microsoft Fabric, enhancing my skills in handling large-scale data systems.</p>
-                    </div>
-                    <div class="col-md-6 text-center">
-                        <a href="Certificate2.pdf" target="_blank">
-                            <img src="Certificate2.PNG" alt="Database Management Systems Certificate" class="img-fluid">
-                        </a>
-                    </div>
-                </div>
-
-                <div class="row mb-4">
-                    <div class="col-md-6">
-                        <p><strong>OCI 2025 Certified Generative AI Professional:By Oracle University(September 2025)</strong></p>
-                        <p>This certification focused on mastering Generative AI techniques, including embeddings generation using Large Language Models (LLMs) and vector search techniques, within the Oracle Cloud Infrastructure framework.</p>
-                    </div>
-                    <div class="col-md-6 text-center">
-                        <a href="Certificate3.jpg" target="_blank">
-                            <img src="Certificate3.jpg" alt="OCI 2025 Certified Generative AI Professional" class="img-fluid">
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <h2>Internships & Workshops</h2>
-
-            <div class="certificate-gallery">
-                <div class="row mb-4">
-                    <div class="col-md-6">
-                        <p><strong>Internship at IKSMHA Centre, IIT Mandi</strong></p>
-                        <p>Completed a 45-day internship in 2025 at one of India's premier institutes, gaining hands-on experience in research and development. Focused on interdisciplinary projects in science and humanities under the guidance of Dr. Jyotiranjan Beuria, where I developed a semantic search system using Large Language Models (LLMs) for a Bhagwat Gita search application, integrating AI-driven text analysis and retrieval techniques.</p>
-                    </div>
-                    <div class="col-md-6 text-center">
-                        <a href="IIT Training.jpg" target="_blank">
-                            <img src="IIT Training.jpg" alt="Internship at IKSMHA Centre IIT Mandi" class="img-fluid">
-                        </a>
-                    </div>
-                </div>
-
-                <div class="row mb-4">
-                    <div class="col-md-6">
-                        <p><strong>Data Science and Business Analytics Workshop, IIT Mandi</strong></p>
-                        <p>Participated in an intensive workshop covering data analysis techniques, business intelligence, and real-world applications of data science.</p>
-                    </div>
-                    <div class="col-md-6 text-center">
-                        <a href="IIT Workshop.png" target="_blank">
-                            <img src="IIT Workshop.png" alt="Data Science and Business Analytics Workshop IIT Mandi" class="img-fluid">
-                        </a>
-                    </div>
-                </div>
-                
-            </div>
-        </main>
-    </div> <footer class="site-footer py-5 mt-auto">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-4">
-                <h5>Quick Links</h5>
-                <ul class="list-unstyled">
-                    <li><a href="index.html" class="footer-link">Home</a></li>
-                    <li><a href="about.html" class="footer-link">About</a></li>
-                    <li><a href="achievements.html" class="footer-link">Achievements</a></li>
-                    <li><a href="contact.html" class="footer-link">Contact</a></li>
-                    <li><a href="Resume(Updated).jpg" class="footer-link">Resume</a></li>
-                </ul>
-            </div>
-            <div class="col-md-4">
-                <h5>Connect</h5>
-                <ul class="list-unstyled">
-                    <li><a href="https://www.linkedin.com/in/jigyasu-kashyap-286913316/" target="_blank" class="footer-link"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
-                    <li><a href="https://github.com/Jigyasu14" target="_blank" class="footer-link"><i class="fab fa-github"></i> GitHub</a></li>
-                    <li><a href="mailto:jigyasukashyap70@gmail.com" class="footer-link"><i class="fas fa-envelope"></i> Email</a></li>
-                </ul>
-            </div>
-            <div class="col-md-4">
-                <h5>Contact</h5>
-                <ul class="list-unstyled">
-                    <li><i class="fas fa-envelope"></i> jigyasukashyap70@gmail.com</li>
-                    <li><i class="fas fa-map-marker-alt"></i> Sundernagar, India</li>
-                </ul>
-            </div>
-        </div>
-        <hr class="my-3">
-        <div class="row">
-            <div class="col-12 text-center">
-                <p class="mb-0">&copy; 2025 Jigyasu Kashyap. All Rights Reserved.</p>
-            </div>
-        </div>
+    <!-- ─── PAGE HERO ─── -->
+    <div class="page-hero">
+        <p class="label reveal">Portfolio</p>
+        <h1 class="reveal">Achievements &amp;<br>Certifications</h1>
+        <p class="reveal">A collection of milestones from courses, internships, workshops, and leadership roles — each reflecting a step forward in my journey through AI and technology.</p>
     </div>
-</footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcOohRz3fOcbKjW/zXU" crossorigin="anonymous"></script>
-    
+    <!-- ─── CATEGORY GRID ─── -->
+    <section class="categories-section">
+        <div class="categories-grid">
+
+            <!-- Courses -->
+            <div class="cat-card reveal" data-cat="courses">
+                <div class="cat-icon-wrap"><i class="fas fa-certificate"></i></div>
+                <div class="cat-info">
+                    <h3>Professional Certifications</h3>
+                    <p>Industry-recognized course completions from platforms like Microsoft, Oracle, Udemy, and Infosys Springboard.</p>
+                </div>
+                <div class="cat-footer">
+                    <span class="cert-count">3 Certificates</span>
+                    <div class="arrow-btn"><i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <!-- Internships & Workshops -->
+            <div class="cat-card reveal" data-cat="internships">
+                <div class="cat-icon-wrap"><i class="fas fa-flask"></i></div>
+                <div class="cat-info">
+                    <h3>Internships &amp; Workshops</h3>
+                    <p>Hands-on experience through research internships at IIT Mandi and intensive technical workshops.</p>
+                </div>
+                <div class="cat-footer">
+                    <span class="cert-count">2 Experiences</span>
+                    <div class="arrow-btn"><i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <!-- Extracurricular -->
+            <div class="cat-card reveal" data-cat="extracurricular">
+                <div class="cat-icon-wrap"><i class="fas fa-trophy"></i></div>
+                <div class="cat-info">
+                    <h3>Extra-Curricular</h3>
+                    <p>Hackathons, competitions, college events, and technical fests that go beyond the classroom.</p>
+                </div>
+                <div class="cat-footer">
+                    <span class="cert-count">Add your entries</span>
+                    <div class="arrow-btn"><i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <!-- Positions of Responsibility -->
+            <div class="cat-card reveal" data-cat="positions">
+                <div class="cat-icon-wrap"><i class="fas fa-user-tie"></i></div>
+                <div class="cat-info">
+                    <h3>Positions of Responsibility</h3>
+                    <p>Leadership roles, committee memberships, and organisational responsibilities held during college.</p>
+                </div>
+                <div class="cat-footer">
+                    <span class="cert-count">Add your entries</span>
+                    <div class="arrow-btn"><i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ─── PANEL OVERLAY ─── -->
+    <div class="panel-overlay" id="panelOverlay"></div>
+
+    <!-- ─── SIDE PANEL ─── -->
+    <div class="side-panel" id="sidePanel">
+        <div class="panel-header">
+            <div class="panel-header-left">
+                <div class="panel-icon" id="panelIcon"></div>
+                <div>
+                    <div class="panel-title" id="panelTitle"></div>
+                    <div class="panel-subtitle" id="panelSubtitle"></div>
+                </div>
+            </div>
+            <button class="panel-close" id="panelClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="panel-body" id="panelBody"></div>
+    </div>
+
+    <!-- ─── LIGHTBOX ─── -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+        <img src="" alt="Certificate" id="lightboxImg">
+    </div>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">Jigyasu<span>.</span></a>
+                <p>AI &amp; ML engineering student building intelligent systems and exploring the future of technology.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Pages</h5>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="achievements.html">Achievements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="Others/Resume(Updated).jpg">Resume</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Connect</h5>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/jigyasu-kashyap-286913316/" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/Jigyasu14" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="mailto:jigyasukashyap70@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2025 Jigyasu Kashyap. All rights reserved.</span>
+            <span>Made with <span style="color: var(--accent);">♥</span> in Sundernagar, India</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const navLinks = document.querySelectorAll('.nav-links a');
-            // Get the current page's filename (e.g., 'index.html', 'achievements.html')
-            const currentPage = window.location.pathname.split('/').pop(); 
-
-            navLinks.forEach(link => {
-                link.classList.remove('active'); // Remove active from all links first
-                const linkHref = link.getAttribute('href'); // Get the href of the nav link
-
-                // If the link's href matches the current page, add the active class
-                if (currentPage === linkHref) {
-                    link.classList.add('active');
-                } 
-                // Special handling for the root URL, which might not explicitly be 'index.html'
-                // This condition is less relevant for achievements.html but kept for consistency
-                else if (currentPage === '' && linkHref === 'index.html') {
-                    link.classList.add('active');
+    // ─── DATA ───
+    // To add/edit entries: fill in the arrays below.
+    // For image: use the filename (e.g. "Certificate1.PNG"). Set to null if no image.
+    // For file: link to the downloadable certificate file.
+    const data = {
+        courses: {
+            label: 'Professional Certifications',
+            icon: 'fas fa-certificate',
+            color: 'var(--accent)',
+            colorBg: 'rgba(110,231,247,0.1)',
+            badgeBg: 'rgba(110,231,247,0.12)',
+            badgeColor: 'var(--accent)',
+            items: [
+                {
+                    title: 'Career Essentials in Software Development',
+                    org: 'Microsoft & LinkedIn',
+                    date: 'July 2024',
+                    desc: 'Comprehensive overview of software development fundamentals — coding best practices, collaboration tools, and career readiness in the tech industry.',
+                    image: 'Certificates/Certificate1.PNG',
+                    file: 'Certificates/Certificate1.pdf'
+                },
+                {
+                    title: 'Database Management Systems (RDBMS) & Microsoft Fabric SQL',
+                    org: 'Udemy & Infosys Springboard',
+                    date: 'March 2025',
+                    desc: 'Advanced database concepts, SQL querying, and large-scale data management using Microsoft Fabric.',
+                    image: 'Certificates/Certificate2.PNG',
+                    file: 'Certificates/Certificate2.pdf'
+                },
+                {
+                    title: 'OCI 2025 Certified Generative AI Professional',
+                    org: 'Oracle University',
+                    date: 'September 2025',
+                    desc: 'Mastering Generative AI techniques including embeddings generation using Large Language Models (LLMs) and vector search within Oracle Cloud Infrastructure.',
+                    image: 'Certificates/Certificate3.jpg',
+                    file: 'Certificates/Certificate3.jpg'
                 }
+            ]
+        },
+        internships: {
+            label: 'Internships & Workshops',
+            icon: 'fas fa-flask',
+            color: 'var(--accent2)',
+            colorBg: 'rgba(167,139,250,0.1)',
+            badgeBg: 'rgba(167,139,250,0.12)',
+            badgeColor: 'var(--accent2)',
+            items: [
+                {
+                    title: 'Research Internship — IKSMHA Centre',
+                    org: 'IIT Mandi',
+                    date: '45 Days · 2025',
+                    desc: 'Developed a semantic search system using Large Language Models (LLMs) for a Bhagwat Gita application, integrating AI-driven text analysis and retrieval under Dr. Jyotiranjan Beuria.',
+                    image: 'Certificates/IIT Training.jpg',
+                    file: 'Certificates/IIT Training.jpg'
+                },
+                {
+                    title: 'Data Science & Business Analytics Workshop',
+                    org: 'IIT Mandi',
+                    date: '2025',
+                    desc: 'Intensive workshop covering data analysis techniques, business intelligence, and real-world applications of data science and analytics.',
+                    image: 'Certificates/IIT Workshop.png',
+                    file: 'Certificates/IIT Workshop.png'
+                }
+            ]
+        },
+        extracurricular: {
+            label: 'Extra-Curricular',
+            icon: 'fas fa-trophy',
+            color: 'var(--accent3)',
+            colorBg: 'rgba(52,211,153,0.1)',
+            badgeBg: 'rgba(52,211,153,0.12)',
+            badgeColor: 'var(--accent3)',
+            items: [
+                // ── ADD YOUR ENTRIES HERE ──
+                // {
+                //   title: 'Hackathon Name',
+                //   org: 'Organizer',
+                //   date: 'Month Year',
+                //   desc: 'Brief description of what you did and achieved.',
+                //   image: 'filename.jpg',   // or null
+                //   file: 'filename.pdf'      // or null
+                // }
+            ]
+        },
+        positions: {
+            label: 'Positions of Responsibility',
+            icon: 'fas fa-user-tie',
+            color: 'var(--accent4)',
+            colorBg: 'rgba(251,146,60,0.1)',
+            badgeBg: 'rgba(251,146,60,0.12)',
+            badgeColor: 'var(--accent4)',
+            items: [
+                // ── ADD YOUR ENTRIES HERE ──
+                // {
+                //   title: 'Role / Position',
+                //   org: 'Club / Committee',
+                //   date: 'Year Range',
+                //   desc: 'What you did and your impact.',
+                //   image: null,
+                //   file: null
+                // }
+            ]
+        }
+    };
+
+    // ─── PANEL LOGIC ───
+    const panel      = document.getElementById('sidePanel');
+    const overlay    = document.getElementById('panelOverlay');
+    const panelClose = document.getElementById('panelClose');
+    const panelBody  = document.getElementById('panelBody');
+    const panelTitle = document.getElementById('panelTitle');
+    const panelSub   = document.getElementById('panelSubtitle');
+    const panelIcon  = document.getElementById('panelIcon');
+
+    function openPanel(cat) {
+        const d = data[cat];
+        panelIcon.innerHTML  = `<i class="${d.icon}"></i>`;
+        panelIcon.style.background = d.colorBg;
+        panelIcon.style.color = d.color;
+        panelTitle.textContent = d.label;
+        panelSub.textContent   = `${d.items.length} ${d.items.length === 1 ? 'entry' : 'entries'}`;
+        panelBody.innerHTML = '';
+
+        if (d.items.length === 0) {
+            panelBody.innerHTML = `
+                <div class="empty-state">
+                    <i class="${d.icon}"></i>
+                    <p>No entries yet.<br>Add your achievements in the JavaScript data object.</p>
+                </div>`;
+        } else {
+            d.items.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'cert-item';
+
+                const imageHtml = item.image
+                    ? `<div class="cert-image-wrap" onclick="openLightbox('${item.image}')">
+                           <img src="${item.image}" alt="${item.title}" onerror="this.parentElement.innerHTML='<div class=\'cert-no-image\'><i class=\'fas fa-image\'></i><span>Image not found</span></div>'">
+                           <div class="cert-img-overlay"><i class="fas fa-expand"></i></div>
+                       </div>`
+                    : `<div class="cert-image-wrap"><div class="cert-no-image"><i class="fas fa-image"></i><span>No image</span></div></div>`;
+
+                const viewBtn = item.file
+                    ? `<a href="${item.file}" target="_blank" class="view-cert-btn"><i class="fas fa-external-link-alt"></i> Open Certificate</a>`
+                    : '';
+
+                el.innerHTML = `
+                    <div class="cert-item-inner">
+                        <div class="cert-text">
+                            <span class="cert-badge" style="background:${d.badgeBg}; color:${d.badgeColor};">
+                                <i class="${d.icon}" style="font-size:0.6rem;"></i> ${d.label}
+                            </span>
+                            <h4>${item.title}</h4>
+                            <span class="cert-date"><i class="fas fa-building" style="font-size:0.65rem; margin-right:4px;"></i>${item.org} &nbsp;·&nbsp; ${item.date}</span>
+                            <p class="cert-desc">${item.desc}</p>
+                        </div>
+                        ${imageHtml}
+                    </div>
+                    ${viewBtn ? `<div class="cert-actions">${viewBtn}</div>` : ''}
+                `;
+                panelBody.appendChild(el);
             });
+        }
+
+        panel.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closePanel() {
+        panel.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.cat-card').forEach(card => {
+        card.addEventListener('click', () => openPanel(card.dataset.cat));
+    });
+
+    panelClose.addEventListener('click', closePanel);
+    overlay.addEventListener('click', closePanel);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePanel(); closeLightbox(); } });
+
+    // ─── LIGHTBOX ───
+    const lightbox     = document.getElementById('lightbox');
+    const lightboxImg  = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    function openLightbox(src) {
+        lightboxImg.src = src;
+        lightbox.classList.add('active');
+    }
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+    }
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+    // ─── SCROLL REVEAL ───
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                e.target.style.transitionDelay = `${i * 0.08}s`;
+                e.target.classList.add('visible');
+                obs.unobserve(e.target);
+            }
         });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // ─── ACTIVE NAV ───
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === currentPage);
+    });
     </script>
 </body>
 </html>

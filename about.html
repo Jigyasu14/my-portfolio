@@ -3,136 +3,634 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Jigyasu</title>
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    
-    <link rel="stylesheet" href="style.css"> 
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <script src="https://kit.fontawesome.com/YOUR_KIT_CODE.js" crossorigin="anonymous"></script>
+    <title>About — Jigyasu Kashyap</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #09090f;
+            --surface: #111118;
+            --surface2: #16161f;
+            --border: rgba(255,255,255,0.07);
+            --accent: #6ee7f7;
+            --accent2: #a78bfa;
+            --accent3: #34d399;
+            --accent4: #fb923c;
+            --text: #e8e8f0;
+            --muted: #7070a0;
+            --heading-font: 'Syne', sans-serif;
+            --body-font: 'DM Sans', sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--body-font);
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        /* ─── BLOBS ─── */
+        .blob { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.13; pointer-events: none; z-index: 0; }
+        .blob-1 { width: 500px; height: 500px; background: var(--accent2); top: -150px; right: -100px; animation: drift 12s ease-in-out infinite alternate; }
+        .blob-2 { width: 400px; height: 400px; background: var(--accent);  bottom: -80px; left: -80px;  animation: drift 15s ease-in-out infinite alternate-reverse; }
+        @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,30px) scale(1.08); } }
+
+        /* ─── HEADER ─── */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 1.25rem 2.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            background: rgba(9,9,15,0.85);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-family: var(--heading-font); font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; letter-spacing: 0.02em; }
+        .logo span { color: var(--accent); }
+        nav ul { list-style: none; display: flex; gap: 2.25rem; align-items: center; }
+        nav ul li a { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.25s; position: relative; }
+        nav ul li a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.3s ease; }
+        nav ul li a:hover, nav ul li a.active { color: var(--text); }
+        nav ul li a:hover::after, nav ul li a.active::after { width: 100%; }
+
+        /* ─── PAGE WRAPPER ─── */
+        .page-wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 2.5rem; }
+
+        /* ─── HERO / PROFILE ─── */
+        .profile-hero {
+            padding: 8.5rem 0 4rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .profile-photo-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .profile-photo {
+            width: 160px; height: 160px;
+            border-radius: 24px;
+            object-fit: cover;
+            display: block;
+            border: 2px solid var(--border);
+            position: relative;
+            z-index: 1;
+        }
+
+        .photo-placeholder {
+            width: 160px; height: 160px;
+            border-radius: 24px;
+            background: var(--surface2);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--muted);
+        }
+
+        .profile-photo-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(110,231,247,0.25), rgba(167,139,250,0.15));
+            z-index: 0;
+        }
+
+        .profile-text .label {
+            font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--accent); font-weight: 600; margin-bottom: 0.6rem;
+        }
+
+        .profile-text h1 {
+            font-family: var(--heading-font);
+            font-weight: 800;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-text .role {
+            font-size: 1rem; color: var(--muted); font-weight: 300; margin-bottom: 1.25rem;
+        }
+
+        .profile-text p {
+            color: #9090b8; font-size: 0.95rem; font-weight: 300;
+            max-width: 560px; line-height: 1.75; margin-bottom: 1.5rem;
+        }
+
+        .profile-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+        .btn-primary-custom {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--accent); color: #09090f;
+            font-family: var(--body-font); font-weight: 600; font-size: 0.88rem;
+            text-decoration: none; border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 0 30px rgba(110,231,247,0.2);
+        }
+        .btn-primary-custom:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(110,231,247,0.38); color: #09090f; }
+
+        .btn-ghost {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: transparent; color: var(--text);
+            font-family: var(--body-font); font-weight: 500; font-size: 0.88rem;
+            text-decoration: none; border: 1px solid var(--border); border-radius: 8px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .btn-ghost:hover { border-color: var(--accent2); background: rgba(167,139,250,0.07); color: var(--text); }
+
+        /* ─── DIVIDER ─── */
+        .divider { height: 1px; background: var(--border); margin: 0; }
+
+        /* ─── SECTION COMMON ─── */
+        .about-section { padding: 4.5rem 0; }
+
+        .section-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 0.6rem; }
+        .section-title { font-family: var(--heading-font); font-weight: 800; font-size: clamp(1.6rem, 2.5vw, 2.2rem); letter-spacing: -0.02em; margin-bottom: 1rem; }
+
+        /* ─── ABOUT TEXT ─── */
+        .about-text-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.75rem;
+        }
+
+        .about-para {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            color: #9090b8;
+            font-size: 0.92rem;
+            font-weight: 300;
+            line-height: 1.8;
+            transition: border-color 0.3s;
+        }
+        .about-para:hover { border-color: rgba(110,231,247,0.2); }
+
+        /* ─── SKILLS ─── */
+        .skills-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-group {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .skill-group:hover { border-color: rgba(110,231,247,0.2); transform: translateY(-3px); }
+
+        .skill-group-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .skill-group-icon {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; flex-shrink: 0;
+        }
+        .skill-group-icon.cyan   { background: rgba(110,231,247,0.1); color: var(--accent); }
+        .skill-group-icon.purple { background: rgba(167,139,250,0.1); color: var(--accent2); }
+        .skill-group-icon.green  { background: rgba(52,211,153,0.1);  color: var(--accent3); }
+        .skill-group-icon.orange { background: rgba(251,146,60,0.1);  color: var(--accent4); }
+
+        .skill-group h3 {
+            font-family: var(--heading-font);
+            font-size: 0.9rem; font-weight: 700; margin: 0;
+        }
+
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+        .skill-tag {
+            padding: 0.3rem 0.8rem;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            color: #9090b8;
+            font-weight: 400;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .skill-tag:hover { border-color: rgba(110,231,247,0.3); color: var(--accent); }
+
+        /* ─── SOFT SKILLS ─── */
+        .soft-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .soft-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .soft-card:hover { border-color: rgba(167,139,250,0.25); transform: translateY(-3px); }
+
+        .soft-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.95rem; flex-shrink: 0;
+        }
+
+        .soft-card:nth-child(1) .soft-icon { background: rgba(110,231,247,0.1); color: var(--accent); }
+        .soft-card:nth-child(2) .soft-icon { background: rgba(167,139,250,0.1); color: var(--accent2); }
+        .soft-card:nth-child(3) .soft-icon { background: rgba(52,211,153,0.1);  color: var(--accent3); }
+        .soft-card:nth-child(4) .soft-icon { background: rgba(251,146,60,0.1);  color: var(--accent4); }
+
+        .soft-card h4 { font-family: var(--heading-font); font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .soft-card p  { font-size: 0.82rem; color: var(--muted); font-weight: 300; line-height: 1.6; margin: 0; }
+
+        /* ─── RESUME ─── */
+        .resume-section { padding: 4.5rem 0 6rem; }
+
+        .resume-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .resume-preview {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            position: relative;
+            cursor: pointer;
+            group: true;
+        }
+
+        .resume-preview img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .resume-preview:hover img { transform: scale(1.03); }
+
+        .resume-overlay {
+            position: absolute; inset: 0;
+            background: rgba(0,0,0,0.55);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s;
+            font-size: 2rem; color: white;
+        }
+        .resume-preview:hover .resume-overlay { opacity: 1; }
+
+        .resume-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+        .resume-info h3 {
+            font-family: var(--heading-font);
+            font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em;
+        }
+
+        .resume-info p { color: var(--muted); font-size: 0.92rem; font-weight: 300; line-height: 1.7; }
+
+        .resume-meta {
+            display: flex; flex-direction: column; gap: 0.6rem;
+        }
+
+        .meta-row {
+            display: flex; align-items: center; gap: 0.6rem;
+            font-size: 0.82rem; color: var(--muted); font-weight: 300;
+        }
+        .meta-row i { color: var(--accent); width: 14px; text-align: center; font-size: 0.75rem; }
+
+        .resume-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+        /* ─── FOOTER ─── */
+        footer { position: relative; z-index: 1; border-top: 1px solid var(--border); padding: 3.5rem 2.5rem; max-width: 1200px; margin: 0 auto; }
+        .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        .footer-brand .logo { font-size: 1.3rem; display: block; margin-bottom: 0.75rem; }
+        .footer-brand p { color: var(--muted); font-size: 0.88rem; font-weight: 300; max-width: 280px; line-height: 1.65; }
+        .footer-col h5 { font-family: var(--heading-font); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.6rem; }
+        .footer-col ul li a { color: #7070a0; text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+        .footer-col ul li a:hover { color: var(--accent); }
+        .footer-col .social-links { display: flex; gap: 0.75rem; }
+        .social-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: border-color 0.2s, color 0.2s, transform 0.2s; }
+        .social-icon:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; }
+
+        /* ─── ANIMATIONS ─── */
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 860px) {
+            .profile-hero      { grid-template-columns: 1fr; text-align: center; }
+            .profile-actions   { justify-content: center; }
+            .profile-text p    { margin-left: auto; margin-right: auto; }
+            .about-text-grid   { grid-template-columns: 1fr; }
+            .skills-layout     { grid-template-columns: 1fr; }
+            .soft-skills-grid  { grid-template-columns: 1fr; }
+            .resume-wrap       { grid-template-columns: 1fr; }
+            .resume-preview    { aspect-ratio: 4/3; }
+        }
+        @media (max-width: 600px) {
+            header { padding: 1rem 1.25rem; }
+            nav ul { gap: 1.25rem; }
+            .page-wrap { padding: 0 1.25rem; }
+            .footer-inner { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+        }
+    </style>
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- ─── HEADER ─── -->
     <header>
+        <a href="index.html" class="logo">MY PORTFOLIO<span></span></a>
         <nav>
             <ul class="nav-links">
-                <li><a href="index.html">HOME</a></li>
-                <li><a href="achievements.html">ACHIEVEMENTS</a></li>
-                <li><a href="contact.html">CONTACT</a></li>
-                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
-    <div class="content-wrapper">
-        <main class="flex-grow-1"> 
-            <h1>ABOUT SECTION</h1>
-            
-            <div class="about-profile-pic-container">
-                <img src="Photo.jpg" alt="Jigyasu's Profile Photo" class="about-profile-pic">
-            </div>
 
-            <h2>About Me</h2>
-            <p class="about">
-                Hello! I'm Jigyasu Kashyap, a dedicated Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning at Jawaharlal Nehru Government Engineering College, Sundernagar. With a strong foundation in programming and a keen interest in emerging technologies, I am passionate about developing intelligent systems that solve real-world problems. My academic journey has equipped me with a solid understanding of algorithms, data structures, and software engineering principles, while my extracurricular pursuits have honed my skills in web development and economic analysis.
-            </p>
-            <p class="about">
-                Beyond academics, I am committed to continuous learning and innovation. I actively explore frameworks like Django for building robust web applications and delve into economics to gain insights into market dynamics and decision-making processes. My goal is to leverage AI and ML to create impactful solutions in areas such as automation, data-driven decision-making, and intelligent user interfaces. I believe in the power of technology to drive positive change and am eager to contribute to projects that make a difference.
-            </p>
-            
-            <h2>Skills & Expertise</h2>
-            <ul class="about">
-                <li><strong>Programming Languages:</strong> Proficient in Python, C++, and Java for algorithm implementation and software development.</li>
-                <li><strong>Data Structures & Algorithms:</strong> Strong understanding of core concepts, including problem-solving techniques and optimization.</li>
-                <li><strong>Databases:</strong> Experience with MySQL for data management and querying.</li>
-                <li><strong>Web Development:</strong> Skilled in HTML, CSS, and JavaScript for creating responsive and interactive websites.</li>
-                <li><strong>Frameworks & Tools:</strong> Familiar with Django for backend development and exploring AI/ML libraries.</li>
-            </ul>
-            
-            <h2>Soft Skills</h2>
-            <ul class="about">
-                <li><strong>Analytical Thinking:</strong> Developed through participation in quizzes and competitive events that require quick reasoning and decision-making.</li>
-                <li><strong>Teamwork and Collaboration:</strong> Gained from group activities, workshops, and interdisciplinary projects fostering effective communication.</li>
-                <li><strong>Problem-Solving:</strong> Enhanced via extracurricular challenges, talent searches, and real-world application scenarios.</li>
-                <li><strong>Adaptability and Learning:</strong> Demonstrated by engaging in diverse activities and continuously acquiring new skills.</li>
-            </ul>
-            
-            <h2>Resume and CV</h2>
-            <div class="certificate-gallery">
-                <div class="certificate-container">
-                    <p>Resume</p>
-                    <a href="Resume(Updated).pdf" target="_blank">
-                        <img src="Resume(Updated).jpg" alt="Resume">
+    <div class="page-wrap">
+
+        <!-- ─── PROFILE HERO ─── -->
+        <div class="profile-hero reveal">
+            <div class="profile-photo-wrap">
+                <img src="Others/PHOTO.jpeg" alt="Jigyasu Kashyap" class="profile-photo"
+                     onerror="this.outerHTML='<div class=\'photo-placeholder\'><i class=\'fas fa-user\'></i></div>'">
+            </div>
+            <div class="profile-text">
+                <p class="label">About Me</p>
+                <h1>Jigyasu Kashyap</h1>
+                <p class="role">CSE (AI &amp; ML) · JNGEC, Sundernagar · Batch of 2026</p>
+                <p>
+                    A dedicated Computer Science student specialising in AI &amp; ML, passionate about building intelligent systems that solve real-world problems. I combine strong programming fundamentals with a curiosity for emerging technologies — from deep learning to web development.
+                </p>
+                <div class="profile-actions">
+                    <a href="Others/Resume(Updated).pdf" target="_blank" class="btn-primary-custom">
+                        <i class="fas fa-file-alt"></i> Download Resume
+                    </a>
+                    <a href="contact.html" class="btn-ghost">
+                        <i class="fas fa-paper-plane"></i> Get in Touch
                     </a>
                 </div>
             </div>
-            
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/jigyasu-kashyap-286913316/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                <a href="https://github.com/Jigyasu14" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="mailto:jigyasukashyap70@gmail.com"><i class="fas fa-envelope"></i> Email Me</a>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ─── ABOUT ME ─── -->
+        <section class="about-section">
+            <p class="section-label reveal">Background</p>
+            <h2 class="section-title reveal">Who I Am</h2>
+            <div class="about-text-grid">
+                <div class="about-para reveal">
+                    Hello! I'm Jigyasu Kashyap, a Computer Science Engineering student specialising in Artificial Intelligence and Machine Learning at JNGEC, Sundernagar. With a strong foundation in programming and a keen interest in emerging technologies, I'm passionate about developing intelligent systems that tackle real-world challenges. My academic journey has equipped me with solid knowledge in algorithms, data structures, and software engineering principles.
+                </div>
+                <div class="about-para reveal">
+                    Beyond academics, I'm committed to continuous learning and innovation. I actively explore frameworks like Django for robust web applications and delve into economics to understand market dynamics. My goal is to leverage AI and ML to create impact in areas such as automation, data-driven decision-making, and intelligent user interfaces — believing technology is a vehicle for meaningful positive change.
+                </div>
             </div>
-        </main> 
-    </div> <footer class="site-footer py-5 mt-auto">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-4">
-                <h5>Quick Links</h5>
-                <ul class="list-unstyled">
-                    <li><a href="index.html" class="footer-link">Home</a></li>
-                    <li><a href="about.html" class="footer-link">About</a></li>
-                    <li><a href="achievements.html" class="footer-link">Achievements</a></li>
-                    <li><a href="contact.html" class="footer-link">Contact</a></li>
-                    <li><a href="Resume(Updated).jpg" class="footer-link">Resume</a></li>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ─── TECHNICAL SKILLS ─── -->
+        <section class="about-section">
+            <p class="section-label reveal">Skills &amp; Expertise</p>
+            <h2 class="section-title reveal">Technical Stack</h2>
+            <div class="skills-layout">
+                <div class="skill-group reveal">
+                    <div class="skill-group-header">
+                        <div class="skill-group-icon cyan"><i class="fas fa-code"></i></div>
+                        <h3>Programming Languages</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">JavaScript</span>
+                    </div>
+                </div>
+
+                <div class="skill-group reveal">
+                    <div class="skill-group-header">
+                        <div class="skill-group-icon purple"><i class="fas fa-brain"></i></div>
+                        <h3>AI / ML &amp; Data</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">Deep Learning</span>
+                        <span class="skill-tag">LLMs</span>
+                        <span class="skill-tag">Scikit-learn</span>
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">Pandas</span>
+                    </div>
+                </div>
+
+                <div class="skill-group reveal">
+                    <div class="skill-group-header">
+                        <div class="skill-group-icon green"><i class="fas fa-globe"></i></div>
+                        <h3>Web Development</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML &amp; CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">Bootstrap</span>
+                    </div>
+                </div>
+
+                <div class="skill-group reveal">
+                    <div class="skill-group-header">
+                        <div class="skill-group-icon orange"><i class="fas fa-database"></i></div>
+                        <h3>Databases &amp; Tools</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">Microsoft Fabric SQL</span>
+                        <span class="skill-tag">Git &amp; GitHub</span>
+                        <span class="skill-tag">DSA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ─── SOFT SKILLS ─── -->
+        <section class="about-section">
+            <p class="section-label reveal">Beyond Code</p>
+            <h2 class="section-title reveal">Soft Skills</h2>
+            <div class="soft-skills-grid">
+                <div class="soft-card reveal">
+                    <div class="soft-icon"><i class="fas fa-lightbulb"></i></div>
+                    <div>
+                        <h4>Analytical Thinking</h4>
+                        <p>Developed through competitive quizzes and events that demand quick reasoning and sharp decision-making under pressure.</p>
+                    </div>
+                </div>
+                <div class="soft-card reveal">
+                    <div class="soft-icon"><i class="fas fa-users"></i></div>
+                    <div>
+                        <h4>Teamwork &amp; Collaboration</h4>
+                        <p>Gained from group projects, workshops, and interdisciplinary initiatives that require clear communication and coordination.</p>
+                    </div>
+                </div>
+                <div class="soft-card reveal">
+                    <div class="soft-icon"><i class="fas fa-puzzle-piece"></i></div>
+                    <div>
+                        <h4>Problem-Solving</h4>
+                        <p>Sharpened through extracurricular challenges, talent competitions, and applying technical knowledge to real-world scenarios.</p>
+                    </div>
+                </div>
+                <div class="soft-card reveal">
+                    <div class="soft-icon"><i class="fas fa-sync-alt"></i></div>
+                    <div>
+                        <h4>Adaptability &amp; Learning</h4>
+                        <p>Demonstrated by engaging in diverse domains and consistently picking up new tools, frameworks, and technologies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ─── RESUME ─── -->
+        <section class="resume-section">
+            <p class="section-label reveal">Documents</p>
+            <h2 class="section-title reveal">Resume &amp; CV</h2>
+            <div class="resume-wrap">
+                <a href="Others/Resume(Updated).pdf" target="_blank" class="resume-preview reveal">
+                    <img src="Others/Resume(Updated).jpg" alt="Jigyasu Kashyap Resume"
+                         onerror="this.style.display='none'">
+                    <div class="resume-overlay"><i class="fas fa-expand-alt"></i></div>
+                </a>
+
+                <div class="resume-info reveal">
+                    <div>
+                        <h3>Jigyasu Kashyap</h3>
+                        <p>My resume covers my academic background, technical skills, project work, certifications, and internship experience in AI &amp; ML — all in one place.</p>
+                    </div>
+                    <div class="resume-meta">
+                        <div class="meta-row"><i class="fas fa-graduation-cap"></i> B.Tech CSE (AI &amp; ML) — JNGEC Sundernagar</div>
+                        <div class="meta-row"><i class="fas fa-map-marker-alt"></i> Sundernagar, Himachal Pradesh, India</div>
+                        <div class="meta-row"><i class="fas fa-envelope"></i> jigyasukashyap70@gmail.com</div>
+                        <div class="meta-row"><i class="fab fa-linkedin"></i> linkedin.com/in/jigyasu-kashyap-286913316</div>
+                        <div class="meta-row"><i class="fab fa-github"></i> github.com/Jigyasu14</div>
+                    </div>
+                    <div class="resume-btns">
+                        <a href="Others/Resume(Updated).pdf" target="_blank" class="btn-primary-custom">
+                            <i class="fas fa-download"></i> Download PDF
+                        </a>
+                        <a href="contact.html" class="btn-ghost">
+                            <i class="fas fa-paper-plane"></i> Contact Me
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div><!-- /page-wrap -->
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">Jigyasu<span>.</span></a>
+                <p>AI &amp; ML engineering student building intelligent systems and exploring the future of technology.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Pages</h5>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="achievements.html">Achievements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="Others/Resume(Updated).jpg">Resume</a></li>
                 </ul>
             </div>
-            <div class="col-md-4">
+            <div class="footer-col">
                 <h5>Connect</h5>
-                <ul class="list-unstyled">
-                    <li><a href="https://www.linkedin.com/in/jigyasu-kashyap-286913316/" target="_blank" class="footer-link"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
-                    <li><a href="https://github.com/Jigyasu14" target="_blank" class="footer-link"><i class="fab fa-github"></i> GitHub</a></li>
-                    <li><a href="mailto:jigyasukashyap70@gmail.com" class="footer-link"><i class="fas fa-envelope"></i> Email</a></li>
-                </ul>
-            </div>
-            <div class="col-md-4">
-                <h5>Contact</h5>
-                <ul class="list-unstyled">
-                    <li><i class="fas fa-envelope"></i> jigyasukashyap70@gmail.com</li>
-                    <li><i class="fas fa-map-marker-alt"></i> Sundernagar, India</li>
-                </ul>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/jigyasu-kashyap-286913316/" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/Jigyasu14" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="mailto:jigyasukashyap70@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
             </div>
         </div>
-        <hr class="my-3">
-        <div class="row">
-            <div class="col-12 text-center">
-                <p class="mb-0">&copy; 2025 Jigyasu Kashyap. All Rights Reserved.</p>
-            </div>
+        <div class="footer-bottom">
+            <span>&copy; 2025 Jigyasu Kashyap. All rights reserved.</span>
+            <span>Made with <span style="color: var(--accent);">♥</span> in Sundernagar, India</span>
         </div>
-    </div>
-</footer>
+    </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcOohRz3fOcbKjW/zXU" crossorigin="anonymous"></script>
-    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const navLinks = document.querySelectorAll('.nav-links a');
-            // Get the current page's filename (e.g., 'index.html', 'about.html')
-            const currentPage = window.location.pathname.split('/').pop(); 
-
-            navLinks.forEach(link => {
-                link.classList.remove('active'); // Remove active from all links first
-                const linkHref = link.getAttribute('href'); // Get the href of the nav link
-
-                // If the link's href matches the current page, add the active class
-                if (currentPage === linkHref) {
-                    link.classList.add('active');
-                } 
-                // Special handling for the root URL, which might not explicitly be 'index.html'
-                // This condition is less relevant for about.html but kept for consistency
-                else if (currentPage === '' && linkHref === 'index.html') {
-                    link.classList.add('active');
+        // ─── SCROLL REVEAL ───
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) {
+                    e.target.style.transitionDelay = `${i * 0.07}s`;
+                    e.target.classList.add('visible');
+                    obs.unobserve(e.target);
                 }
             });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        // ─── ACTIVE NAV ───
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === currentPage);
         });
     </script>
 </body>
