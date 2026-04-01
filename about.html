@@ -372,12 +372,68 @@
             .resume-wrap       { grid-template-columns: 1fr; }
             .resume-preview    { aspect-ratio: 4/3; }
         }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0.75rem 1.25rem;
+                flex-wrap: wrap;
+            }
+            .logo {
+                font-size: 1rem;
+            }
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            nav ul li a {
+                font-size: 0.7rem;
+                padding: 0.35rem 0.5rem;
+            }
+        }
+
         @media (max-width: 600px) {
-            header { padding: 1rem 1.25rem; }
-            nav ul { gap: 1.25rem; }
+            header {
+                padding: 0.75rem 1rem;
+                flex-wrap: nowrap;
+            }
+            .logo {
+                font-size: 0.95rem;
+                flex-shrink: 0;
+            }
+            nav ul {
+                gap: 0.5rem;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                flex-shrink: 1;
+                -webkit-overflow-scrolling: touch;
+            }
+            nav ul li a {
+                font-size: 0.65rem;
+                letter-spacing: 0.08em;
+                padding: 0.3rem 0.4rem;
+                white-space: nowrap;
+            }
             .page-wrap { padding: 0 1.25rem; }
             .footer-inner { grid-template-columns: 1fr; }
             .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 0.6rem 0.75rem;
+            }
+            .logo {
+                font-size: 0.85rem;
+            }
+            nav ul {
+                gap: 0.35rem;
+            }
+            nav ul li a {
+                font-size: 0.6rem;
+                letter-spacing: 0.06em;
+                padding: 0.25rem 0.3rem;
+            }
+            .page-wrap { padding: 0 0.75rem; }
         }
     </style>
 </head>
