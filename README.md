@@ -1,4 +1,4 @@
-# Jigyasu Kashyap - Portfolio
+# Jigyasu - Portfolio
 
 Welcome to my personal portfolio website! This site showcases my journey as an aspiring Computer Science Engineer specializing in Artificial Intelligence and Machine Learning.
 
@@ -40,7 +40,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Contact
 - **Email**: jigyasukashyap70@gmail.com
-- **LinkedIn**: [Jigyasu Kashyap](https://www.linkedin.com/in/jigyasu-kashyap-286913316/)
+- **LinkedIn**: [Jigyasu](https://www.linkedin.com/in/jigyasu-kashyap-286913316/)
 - **GitHub**: [Jigyasu14](https://github.com/Jigyasu14)
 
 Feel free to explore, and reach out if you'd like to collaborate!</content>
