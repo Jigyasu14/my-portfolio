@@ -61,9 +61,6 @@ const SEMESTERS = [
 /* To add a certificate: copy one item, change the text, drop the image into Certificates/.
    image / file may be null if you have none. */
 const ACHIEVEMENTS = [
-  { cat: "courses", title: "OCI Certified Generative AI Professional", org: "Oracle", date: "September 2025",
-    desc: "Oracle University certification in generative AI, including embeddings and vector search concepts.",
-    image: "Certificates/Certificate3.jpg", file: "Certificates/Certificate3.jpg" },
   { cat: "courses", title: "Keras ML Models on Google Cloud", org: "Google Cloud", date: "January 2026",
     desc: "Certification covering machine-learning model development with Keras on Google Cloud.",
     image: null, file: null },
